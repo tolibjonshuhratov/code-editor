@@ -50,7 +50,7 @@ jobs:
         if: matrix.name == 'macos'
         shell: bash
         run: |
-          V=$(node -p "require('@lydell/node-pty/package.json').version")
+          V=$(node -p "require('./node_modules/@lydell/node-pty/package.json').version")
           npm install --no-save --force "@lydell/node-pty-darwin-x64@$V" "@lydell/node-pty-darwin-arm64@$V"
       - name: macOS Apple Silicon (.dmg)
         if: matrix.name == 'macos'
