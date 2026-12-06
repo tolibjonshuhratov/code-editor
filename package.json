@@ -1,0 +1,165 @@
+{
+  "name": "code-editor",
+  "productName": "Code",
+  "version": "1.0.0",
+  "description": "Code — tez, yengil va kuchli kod muharriri",
+  "main": "main.js",
+  "author": {
+    "name": "Code",
+    "email": "uzcode@users.noreply.github.com"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis --x64 --publish never && electron-builder --win nsis --ia32 --publish never",
+    "dist:mac": "electron-builder --mac dmg --arm64 --publish never && electron-builder --mac dmg --x64 --publish never",
+    "dist:linux": "electron-builder --linux AppImage deb --x64 --publish never"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@lydell/node-pty": "^1.2.0-beta.18",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "emmet-monaco-es": "^5.7.0",
+    "material-icon-theme": "^5.41.0",
+    "monaco-editor": "^0.58.0",
+    "pyright": "^1.1.414"
+  },
+  "devDependencies": {
+    "electron": "43.9.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "uz.code.editor",
+    "productName": "Code",
+    "copyright": "Copyright © 2026 Code",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "build/icon.png",
+      "package.json",
+      "!node_modules/monaco-editor/{esm,dev}/**",
+      "!node_modules/monaco-editor/min/vs/**/*.map",
+      "!node_modules/pyright/dist/**/*.map",
+      "!node_modules/**/{CHANGELOG.md,README.md,readme.md,*.d.ts,*.ts.map,*.js.map}",
+      "!node_modules/@fontsource-variable/*/scss/**"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/@lydell/**",
+      "node_modules/pyright/**"
+    ],
+    "fileAssociations": [
+      {
+        "ext": [
+          "py",
+          "js",
+          "ts",
+          "jsx",
+          "tsx",
+          "html",
+          "htm",
+          "css",
+          "scss",
+          "json",
+          "md",
+          "php",
+          "java",
+          "c",
+          "cpp",
+          "h",
+          "go",
+          "rs",
+          "rb",
+          "txt",
+          "xml",
+          "yml",
+          "yaml",
+          "sh",
+          "sql"
+        ],
+        "name": "Source Code",
+        "role": "Editor"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis"
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "${productName}-Setup-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Code",
+      "uninstallDisplayName": "Code",
+      "installerLanguages": [
+        "en_US"
+      ]
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg"
+        }
+      ],
+      "icon": "build/icon.png",
+      "category": "public.app-category.developer-tools",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "artifactName": "${productName}-mac-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "Code",
+      "artifactName": "${productName}-mac-${arch}.${ext}",
+      "contents": [
+        {
+          "x": 150,
+          "y": 190
+        },
+        {
+          "x": 390,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ],
+      "window": {
+        "width": 540,
+        "height": 380
+      }
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "build/icon.png",
+      "category": "Development",
+      "maintainer": "Code",
+      "synopsis": "Code editor",
+      "artifactName": "${productName}-linux-${arch}.${ext}",
+      "syncDesktopName": true,
+      "executableName": "code-editor"
+    },
+    "deb": {
+      "artifactName": "${productName}-linux-${arch}.${ext}"
+    },
+    "publish": null
+  },
+  "desktopName": "code-editor.desktop"
+}

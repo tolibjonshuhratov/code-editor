@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: file:; font-src 'self' data:; connect-src 'self' https: http://127.0.0.1:*; worker-src 'self' blob: data:;" />
+  <title>Code</title>
+  <link rel="stylesheet" href="../node_modules/@fontsource-variable/inter/index.css" />
+  <link rel="stylesheet" href="../node_modules/@fontsource-variable/jetbrains-mono/index.css" />
+  <link rel="stylesheet" href="../node_modules/@xterm/xterm/css/xterm.css" />
+  <link rel="stylesheet" data-name="vs/editor/editor.main" href="../node_modules/monaco-editor/min/vs/editor/editor.main.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- SVG ikonkalar -->
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="i-files" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3v5h5M9 21h8a2 2 0 0 0 2-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="18.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="8" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 7.8v8.4M18 10.3c0 4-4 4.2-9.8 6.6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-pkg" viewBox="0 0 24 24"><path d="m12 2.8 8 4.4v9.6l-8 4.4-8-4.4V7.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m4 7.2 8 4.4 8-4.4M12 11.6v9.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+    <symbol id="i-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M8 8a5.7 5.7 0 0 0 0 8M16 8a5.7 5.7 0 0 1 0 8M5.2 5.2a9.6 9.6 0 0 0 0 13.6M18.8 5.2a9.6 9.6 0 0 1 0 13.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevdown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-collapse" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 12h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-newfile" viewBox="0 0 24 24"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 11v6M9 14h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-newfolder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v6M9 13h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6" cy="19" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6 7v10M18 9c0 4-6 3-11 8.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m9 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.2v.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15zM10 20.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m6 18 12-12" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-max" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5S9.5 6.1 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m7 9.5 3 2.5-3 2.5M12.5 15H17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div id="app">
+    <!-- Sarlavha paneli -->
+    <header id="titlebar">
+      <div class="tb-left">
+        <img class="tb-logo" src="assets/logo.svg" alt="" />
+        <nav id="menubar"></nav>
+      </div>
+      <div class="tb-center">
+        <button id="command-center" class="command-center">
+          <svg><use href="#i-search"/></svg><span id="cc-label">Code</span>
+        </button>
+      </div>
+      <div class="tb-right">
+        <button class="tb-btn run" id="tb-run" data-i18n-title="runFile"><svg><use href="#i-play"/></svg></button>
+        <button class="tb-btn" id="tb-stop" data-i18n-title="stopRun"><svg><use href="#i-stop"/></svg></button>
+        <button class="tb-btn" id="tb-live" data-i18n-title="goLive"><svg><use href="#i-live"/></svg></button>
+      </div>
+    </header>
+
+    <div id="main">
+      <!-- Faoliyat paneli -->
+      <nav id="activitybar">
+        <button class="ab-btn active" data-view="explorer" data-i18n-title="explorer"><svg><use href="#i-files"/></svg></button>
+        <button class="ab-btn" data-view="search" data-i18n-title="search"><svg><use href="#i-search"/></svg></button>
+        <button class="ab-btn" data-view="git" data-i18n-title="git"><svg><use href="#i-git"/></svg><span class="badge hidden" id="git-badge"></span></button>
+        <button class="ab-btn" data-view="packages" data-i18n-title="packages"><svg><use href="#i-pkg"/></svg></button>
+        <div class="ab-spacer"></div>
+        <button class="ab-btn" id="ab-settings" data-i18n-title="settings"><svg><use href="#i-gear"/></svg></button>
+      </nav>
+
+      <!-- Yon panel -->
+      <aside id="sidebar">
+        <!-- Explorer -->
+        <section class="sb-view active" id="view-explorer">
+          <div class="view-head">
+            <span class="view-title" data-i18n="explorer"></span>
+            <div class="view-actions">
+              <button data-act="newFile" data-i18n-title="newFile"><svg><use href="#i-newfile"/></svg></button>
+              <button data-act="newFolder" data-i18n-title="newFolder"><svg><use href="#i-newfolder"/></svg></button>
+              <button data-act="refresh" data-i18n-title="refresh"><svg><use href="#i-refresh"/></svg></button>
+              <button data-act="collapse" data-i18n-title="collapse"><svg><use href="#i-collapse"/></svg></button>
+            </div>
+          </div>
+          <div class="root-name" id="root-name"></div>
+          <div id="tree" tabindex="0"></div>
+          <div id="no-folder" class="empty-state">
+            <p data-i18n="noFolderHint"></p>
+            <button class="btn primary" data-act="openFolder" data-i18n="openFolder"></button>
+            <button class="btn" data-act="newFile" data-i18n="newFile"></button>
+          </div>
+        </section>
+
+        <!-- Search -->
+        <section class="sb-view" id="view-search">
+          <div class="view-head"><span class="view-title" data-i18n="search"></span></div>
+          <div class="search-box">
+            <div class="input-row">
+              <input id="search-input" data-i18n-ph="searchPlaceholder" spellcheck="false" />
+              <button class="tog" id="s-case" data-i18n-title="matchCase">Aa</button>
+              <button class="tog" id="s-word" data-i18n-title="wholeWord"><u>ab</u></button>
+              <button class="tog" id="s-regex" data-i18n-title="useRegex">.*</button>
+            </div>
+            <div class="input-row">
+              <input id="replace-input" data-i18n-ph="replacePlaceholder" spellcheck="false" />
+              <button class="tog" id="s-replace-all" data-i18n-title="replaceAll">⇄</button>
+            </div>
+            <div class="search-summary" id="search-summary"></div>
+          </div>
+          <div id="search-results" class="results"></div>
+        </section>
+
+        <!-- Git -->
+        <section class="sb-view" id="view-git">
+          <div class="view-head">
+            <span class="view-title" data-i18n="git"></span>
+            <div class="view-actions">
+              <button id="git-pull" data-i18n-title="pull"><svg><use href="#i-down"/></svg></button>
+              <button id="git-push" data-i18n-title="push"><svg><use href="#i-up"/></svg></button>
+              <button id="git-refresh" data-i18n-title="refresh"><svg><use href="#i-refresh"/></svg></button>
+            </div>
+          </div>
+          <div id="git-body"></div>
+        </section>
+
+        <!-- Packages -->
+        <section class="sb-view" id="view-packages">
+          <div class="view-head"><span class="view-title" data-i18n="packages"></span></div>
+          <div class="seg" id="pkg-seg">
+            <button class="active" data-mgr="python" data-i18n="pkgPython"></button>
+            <button data-mgr="node" data-i18n="pkgNode"></button>
+          </div>
+          <div class="search-box">
+            <div class="input-row">
+              <input id="pkg-input" data-i18n-ph="pkgSearch" spellcheck="false" />
+              <button class="btn primary sm" id="pkg-install" data-i18n="install"></button>
+            </div>
+            <div class="hint" id="pkg-hint"></div>
+          </div>
+          <div id="pkg-body" class="results"></div>
+        </section>
+      </aside>
+      <div class="sash v" id="sash-side"></div>
+
+      <!-- Ish maydoni -->
+      <section id="workbench">
+        <div id="tabbar">
+          <div id="tabs"></div>
+          <div class="tab-actions">
+            <button id="tab-run" class="run-btn" data-i18n-title="runFile"><svg><use href="#i-play"/></svg></button>
+          </div>
+        </div>
+        <div id="breadcrumbs"></div>
+        <div id="editor-area">
+          <div id="editor"></div>
+          <div id="diff-editor" class="hidden"></div>
+          <div id="media-view" class="hidden"></div>
+          <div id="welcome"></div>
+        </div>
+        <div class="sash h" id="sash-panel"></div>
+        <div id="panel">
+          <div class="panel-head">
+            <div class="panel-tabs">
+              <button class="ptab active" data-ptab="terminal" data-i18n="terminal"></button>
+              <button class="ptab" data-ptab="problems"><span data-i18n="problems"></span> <span class="count" id="problems-count">0</span></button>
+            </div>
+            <div class="panel-actions">
+              <div id="term-list"></div>
+              <button id="term-new" data-i18n-title="newTerminal"><svg><use href="#i-plus"/></svg></button>
+              <button id="term-clear" data-i18n-title="clearTerminal"><svg><use href="#i-clear"/></svg></button>
+              <button id="term-kill" data-i18n-title="killTerminal"><svg><use href="#i-trash"/></svg></button>
+              <button id="panel-close" data-i18n-title="toggleTerminal"><svg><use href="#i-close"/></svg></button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="terminals" class="pview active"></div>
+            <div id="problems" class="pview results"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Holat paneli -->
+    <footer id="statusbar">
+      <div class="sb-left">
+        <button class="sb-item" id="sb-branch"><svg><use href="#i-branch"/></svg><span></span></button>
+        <button class="sb-item" id="sb-problems"><svg><use href="#i-error"/></svg><span id="sb-err">0</span><svg><use href="#i-warn"/></svg><span id="sb-warn">0</span></button>
+      </div>
+      <div class="sb-right">
+        <button class="sb-item" id="sb-pos"></button>
+        <button class="sb-item" id="sb-indent"></button>
+        <span class="sb-item">UTF-8</span>
+        <button class="sb-item" id="sb-lang"></button>
+        <button class="sb-item live" id="sb-live"><svg><use href="#i-live"/></svg><span data-i18n="goLive"></span></button>
+        <button class="sb-item" id="sb-bell"><svg><use href="#i-bell"/></svg></button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Qalqib chiquvchi oynalar -->
+  <div id="palette" class="uz-overlay hidden">
+    <div class="palette-box">
+      <input id="palette-input" spellcheck="false" />
+      <div id="palette-list"></div>
+    </div>
+  </div>
+  <div id="menu-pop" class="menu hidden"></div>
+  <div id="ctx-menu" class="menu hidden"></div>
+  <div id="modal" class="uz-overlay hidden"><div class="modal-box" id="modal-box"></div></div>
+  <div id="toasts"></div>
+  <div id="drop-hint" class="hidden"></div>
+
+  <script src="../node_modules/@xterm/xterm/lib/xterm.js"></script>
+  <script src="../node_modules/@xterm/addon-fit/lib/addon-fit.js"></script>
+  <script src="../node_modules/emmet-monaco-es/dist/emmet-monaco.min.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/languages.js"></script>
+  <script src="js/snippets.js"></script>
+  <script src="js/lsp.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/explorer.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/git.js"></script>
+  <script src="js/packages.js"></script>
+  <script src="js/palette.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

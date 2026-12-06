@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code — Tez, yengil va kuchli kod muharriri</title>
+  <meta name="description" content="Code — Python, JavaScript, HTML, PHP va boshqa tillar uchun bepul kod muharriri. Terminal, Live Server, autocomplete, Git. Windows, macOS va Linux uchun." />
+  <meta property="og:title" content="Code — kod muharriri" />
+  <meta property="og:description" content="Bepul, tez va kuchli kod muharriri. Windows, macOS, Linux." />
+  <meta property="og:image" content="assets/screenshot.png" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="brand"><img src="assets/logo.svg" alt="" /> Code</a>
+      <nav class="links">
+        <a href="#features">Imkoniyatlar</a>
+        <a href="#languages">Tillar</a>
+        <a href="#download">Yuklab olish</a>
+        <a href="#faq">Savollar</a>
+      </nav>
+      <a class="btn btn-sm btn-ghost" id="gh-link" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="glow"></div>
+      <div class="container hero-inner">
+        <span class="pill"><span class="dot"></span> Bepul · Ochiq kodli · <span id="ver">v1.0</span></span>
+        <h1>Kod yozish uchun<br /><span class="accent">tez va kuchli</span> muharrir</h1>
+        <p class="lead">Python, JavaScript, HTML, PHP, C++ va yana 50 dan ortiq til. O'rnatilgan terminal, bir tugma bilan ishga tushirish, Live Server, aqlli autocomplete va Git, hammasi bitta dasturda.</p>
+        <div class="cta">
+          <a class="btn btn-primary btn-lg" id="main-dl" href="#download">
+            <span class="os-ico" id="main-ico"></span>
+            <span><b id="main-label">Yuklab olish</b><small id="main-sub">Windows, macOS, Linux</small></span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#download">Boshqa versiyalar</a>
+        </div>
+        <div class="shot">
+          <div class="shot-bar"><i></i><i></i><i></i><span>Code</span></div>
+          <img src="assets/screenshot.png" alt="Code skrinshot" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <h2 class="title">Kerakli hamma narsa <span class="accent">bir joyda</span></h2>
+        <p class="subtitle">VS Code va PyCharm'dagi eng kerakli imkoniyatlar, yengil va tez dasturda</p>
+        <div class="grid">
+          <div class="card"><div class="ico">▶</div><h3>Bir tugma bilan Run</h3><p>F5 ni bosing: Python, JS, PHP, C/C++, Java, Go, Rust va boshqalar darhol ishga tushadi. <code>input()</code> ham ishlaydi.</p></div>
+          <div class="card"><div class="ico">⌨</div><h3>O'rnatilgan terminal</h3><p>Bir nechta terminal, ranglar, nusxalash va qo'yish. PowerShell, bash, zsh.</p></div>
+          <div class="card"><div class="ico">✦</div><h3>Aqlli autocomplete</h3><p><code>pri</code> deb yozing va <code>print()</code> chiqadi. Pyright asosidagi Python IntelliSense, JS/TS, HTML, CSS takliflari.</p></div>
+          <div class="card"><div class="ico">◉</div><h3>Live Server</h3><p>HTML faylni brauzerda oching. Saqlaganingizda sahifa o'zi yangilanadi.</p></div>
+          <div class="card"><div class="ico">✕</div><h3>Xatolarni ko'rsatish</h3><p>Kod yozayotganda xatolar qizil chiziq bilan ko'rinadi, "Muammolar" panelida ro'yxati chiqadi.</p></div>
+          <div class="card"><div class="ico">⬢</div><h3>Kutubxonalar</h3><p>pip va npm kutubxonalarini bir tugma bilan o'rnating. Kutubxona yetishmasa, Code o'zi taklif qiladi.</p></div>
+          <div class="card"><div class="ico">⑂</div><h3>Git va GitHub</h3><p>Commit, push, pull, branchlar, o'zgarishlarni solishtirish (diff) va repozitoriyni klonlash.</p></div>
+          <div class="card"><div class="ico">⌕</div><h3>Qidiruv</h3><p>Barcha fayllardan qidirish va almashtirish, <kbd>Ctrl+P</kbd> bilan faylga tez o'tish, buyruqlar paneli.</p></div>
+          <div class="card"><div class="ico">◐</div><h3>Chiroyli mavzular</h3><p>Qorong'i, yarim tun, yorug' va yuqori kontrast. O'zbek va ingliz tilidagi interfeys.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Languages -->
+    <section id="languages" class="section alt">
+      <div class="container">
+        <h2 class="title">Har bir til uchun <span class="accent">o'z ikonkasi</span></h2>
+        <p class="subtitle">Sintaksis ranglari, ikonkalar va ishga tushirish</p>
+        <div class="langs" id="langs"></div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section id="download" class="section">
+      <div class="container">
+        <h2 class="title">Code'ni <span class="accent">yuklab oling</span></h2>
+        <p class="subtitle">Bepul. Ro'yxatdan o'tish shart emas.</p>
+        <div class="dl-grid">
+          <div class="dl-card" data-os="win">
+            <div class="dl-head"><span class="os-ico win"></span><div><h3>Windows</h3><small>Windows 10 / 11</small></div></div>
+            <a class="btn btn-primary" data-file="Code-Setup-x64.exe">64-bit (.exe)</a>
+            <a class="btn btn-ghost" data-file="Code-Setup-ia32.exe">32-bit (.exe)</a>
+          </div>
+          <div class="dl-card" data-os="mac">
+            <div class="dl-head"><span class="os-ico mac"></span><div><h3>macOS</h3><small>macOS 12+</small></div></div>
+            <a class="btn btn-primary" data-file="Code-mac-arm64.dmg">Apple Silicon (M1/M2/M3/M4)</a>
+            <a class="btn btn-ghost" data-file="Code-mac-x64.dmg">Intel</a>
+          </div>
+          <div class="dl-card" data-os="linux">
+            <div class="dl-head"><span class="os-ico linux"></span><div><h3>Linux</h3><small>Ubuntu, Debian, Fedora…</small></div></div>
+            <a class="btn btn-primary" data-file="Code-linux-x64.AppImage">AppImage</a>
+            <a class="btn btn-ghost" data-file="Code-linux-x64.deb">.deb (Ubuntu/Debian)</a>
+          </div>
+        </div>
+
+        <div class="notes">
+          <div class="note">
+            <h4>Windows'da "Windows protected your PC" chiqsa</h4>
+            <p><b>More info</b> → <b>Run anyway</b> tugmasini bosing. Dastur hali raqamli imzoga ega emas, shuning uchun bu oyna chiqadi. Dastur xavfsiz.</p>
+          </div>
+          <div class="note">
+            <h4>Mac'da "ochib bo'lmaydi" deb chiqsa</h4>
+            <p><b>System Settings → Privacy &amp; Security</b> bo'limiga o'ting va <b>Open Anyway</b> tugmasini bosing. Yoki Terminal'da: <code>xattr -cr /Applications/Code.app</code></p>
+          </div>
+          <div class="note">
+            <h4>Kodni ishga tushirish uchun</h4>
+            <p>Kompyuteringizda til o'rnatilgan bo'lishi kerak: <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a>, <a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a> va hokazo. Agar o'rnatilmagan bo'lsa, Code o'zi yuklab olish havolasini ko'rsatadi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section alt">
+      <div class="container narrow">
+        <h2 class="title">Ko'p beriladigan <span class="accent">savollar</span></h2>
+        <details><summary>Code haqiqatan ham bepulmi?</summary><p>Ha, butunlay bepul va ochiq kodli. Hech qanday obuna yoki reklama yo'q.</p></details>
+        <details><summary>Internet kerakmi?</summary><p>Yo'q. Kod yozish, ishga tushirish va Live Server internetsiz ishlaydi. Internet faqat kutubxona o'rnatish va Git push/pull uchun kerak.</p></details>
+        <details><summary>Kodlarim qayerda saqlanadi?</summary><p>Faqat sizning kompyuteringizda. Code hech qanday serverga ma'lumot yubormaydi.</p></details>
+        <details><summary>Python kutubxonalarini qanday o'rnataman?</summary><p>Chap paneldagi "Kutubxonalar" bo'limida nomini yozib "O'rnatish" ni bosing. Yoki shunchaki kodni ishga tushiring: kutubxona yetishmasa, Code o'zi o'rnatishni taklif qiladi.</p></details>
+        <details><summary>Qaysi versiyani yuklashim kerak?</summary><p>Sayt tizimingizni o'zi aniqlaydi va yuqoridagi asosiy tugma to'g'ri versiyani yuklaydi. Mac'da: Apple menyusi → "About This Mac". "Chip: Apple M…" bo'lsa Apple Silicon, "Processor: Intel" bo'lsa Intel versiyasini oling.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand"><img src="assets/logo.svg" alt="" /> Code</div>
+      <p>© <span id="year">2026</span> Code. Monaco Editor, xterm.js va Pyright asosida qurilgan.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
